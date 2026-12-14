@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    
+
+    <record id="action_report_library_issue"
+            model="ir.actions.report">
+
+        <field name="name">Issues Report</field>
+        <field name="model">library.issue</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_management.report_issue_template</field>
+        <field name="report_file">library_management.report_issue_template</field>
+        <field name="binding_model_id" ref="model_library_issue"/>
+        <field name="binding_type">report</field>
+
+    </record>
+
+
+    
+
+    <template id="report_issue_template">
+
+        <t t-call="web.html_container">
+
+            <t t-call="web.external_layout">
+
+                <div class="page">
+
+                    <h2 class="text-center">
+                        Library Book Issues Report
+                    </h2>
+
+                    <table class="table table-bordered">
+
+                        <thead>
+
+                            <tr>
+                                <th>Issue Reference</th>
+                                <th>Member</th>
+                                <th>Book</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <t t-foreach="docs" t-as="issue">
+
+                                <tr>
+
+                                    <td>
+                                        <span t-field="issue.name"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="issue.member_id"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="issue.book_id"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="issue.issue_date"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="issue.due_date"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="issue.return_date"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="issue.state"/>
+                                    </td>
+
+                                </tr>
+
+                            </t>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

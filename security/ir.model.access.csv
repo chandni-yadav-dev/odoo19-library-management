@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_library_book_user,library.book.user,model_library_book,library_management.group_library_user,1,0,0,0
+access_library_book_librarian,library.book.librarian,model_library_book,library_management.group_library_librarian,1,1,1,0
+access_library_book_manager,library.book.manager,model_library_book,library_management.group_library_manager,1,1,1,1
+
+access_library_issue_user,library.issue.user,model_library_issue,library_management.group_library_user,1,0,0,0
+access_library_issue_librarian,library.issue.librarian,model_library_issue,library_management.group_library_librarian,1,1,1,0
+access_library_issue_manager,library.issue.manager,model_library_issue,library_management.group_library_manager,1,1,1,1
+
+access_library_reservation_user,library.reservation.user,model_library_reservation,library_management.group_library_user,1,0,0,0
+access_library_reservation_librarian,library.reservation.librarian,model_library_reservation,library_management.group_library_librarian,1,1,1,0
+access_library_reservation_manager,library.reservation.manager,model_library_reservation,library_management.group_library_manager,1,1,1,1
+
+access_library_fine_user,library.fine.user,model_library_fine,library_management.group_library_user,1,0,0,0
+access_library_fine_librarian,library.fine.librarian,model_library_fine,library_management.group_library_librarian,1,1,1,0
+access_library_fine_manager,library.fine.manager,model_library_fine,library_management.group_library_manager,1,1,1,1

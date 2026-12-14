@@ -1,0 +1,117 @@
+
+
+<odoo>
+    <data>
+
+
+    <record id="view_library_fine_list" model="ir.ui.view">
+
+        <field name="name">library.fine.list</field>
+        <field name="model">library.fine</field>
+        <field name="arch" type="xml">
+
+            <list string="Fine Records">
+
+                <field name="name"/>
+                <field name="member_id"/>
+                <field name="book_id"/>
+                <field name="issue_id"/>
+                <field name="fine_date"/>
+                <field name="fine_amount"/>
+                <field name="state"/>
+
+            </list>
+
+        </field>
+    </record>
+
+
+    
+
+    <record id="view_library_fine_form" model="ir.ui.view">
+
+        <field name="name">library.fine.form</field>
+        <field name="model">library.fine</field>
+        <field name="arch" type="xml">
+
+            <form string="Fine Details">
+
+                <header>
+                   <button name="%(action_fine_receipt)d"
+                        string="Print Fine Receipt"
+                        type="action"
+                        class="btn-primary"
+                        invisible="state != 'paid'"/>
+                        
+                    <button name="action_pay_fine"
+                        string="Pay Fine"
+                        type="object"
+                        class="btn-primary"
+                      invisible="state != 'unpaid'"/>
+
+                    <field name="state" widget="statusbar"/>
+
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+
+                        <group>
+                            <field name="member_id"/>
+                            <field name="book_id"/>
+                            <field name="issue_id"/>
+                        </group>
+
+                        <group>
+                            <field name="fine_date"/>
+                            <field name="fine_amount"/>
+                            <field name="payment_date" readonly="1"/>
+                        </group>
+
+                    </group>
+
+                </sheet>
+
+            </form>
+
+        </field>
+    </record>
+
+
+    
+
+    <record id="action_library_fine"
+            model="ir.actions.act_window">
+
+        <field name="name">Fine Records</field>
+        <field name="res_model">library.fine</field>
+        <field name="view_mode">list,form</field>
+
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first fine record!
+            </p>
+            <p>
+                Manage library fines and payment status here.
+            </p>
+        </field>
+
+    </record>
+
+
+    
+
+    <menuitem id="menu_library_fines"
+              name="Fine Records"
+              parent="library_root"
+              action="action_library_fine"
+              sequence="50"/>
+     </data>
+</odoo>

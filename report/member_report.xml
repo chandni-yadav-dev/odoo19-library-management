@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    
+
+    <record id="action_report_library_member"
+            model="ir.actions.report">
+
+        <field name="name">Members Report</field>
+        <field name="model">library.member</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_management.report_member_template</field>
+        <field name="report_file">library_management.report_member_template</field>
+        <field name="binding_model_id" ref="model_library_member"/>
+        <field name="binding_type">report</field>
+
+    </record>
+
+
+    
+
+    <template id="report_member_template">
+
+        <t t-call="web.html_container">
+
+            <t t-call="web.external_layout">
+
+                <div class="page">
+
+                    <h2 class="text-center">
+                        Library Members Report
+                    </h2>
+
+                    <table class="table table-bordered">
+
+                        <thead>
+                            <tr>
+                                <th>Member Name</th>
+                                <th>Membership No.</th>
+                                <th>Member Type</th>
+                                <th>Email</th>
+                                <th>Expiry Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <t t-foreach="docs" t-as="member">
+
+                                <tr>
+
+                                    <td>
+                                        <span t-field="member.name"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="member.membership_number"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="member.member_type"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="member.email"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="member.expiry_date"/>
+                                    </td>
+
+                                </tr>
+
+                            </t>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

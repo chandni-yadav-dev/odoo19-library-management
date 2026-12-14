@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    
+    <record id="action_fine_receipt" model="ir.actions.report">
+        <field name="name">Fine Receipt</field>
+        <field name="model">library.fine</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_management.fine_receipt_template</field>
+        <field name="report_file">library_management.fine_receipt_template</field>
+        <field name="print_report_name">'Fine Receipt - %s' % (object.name)</field>
+    </record>
+
+    
+    <template id="fine_receipt_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <h2 class="text-center">
+                            LIBRARY FINE RECEIPT
+                        </h2>
+
+                        <hr/>
+
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <strong>Receipt Number:</strong>
+                                <span t-field="o.name"/>
+                            </div>
+
+                            <div class="col-6 text-end">
+                                <strong>Payment Date:</strong>
+                                <span t-field="o.payment_date"/>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-4">Member Details</h4>
+
+                        <table class="table table-bordered">
+                            <tr>
+                                <td><strong>Member Name</strong></td>
+                                <td><span t-field="o.member_id"/></td>
+                            </tr>
+                        </table>
+
+                        <h4 class="mt-4">Fine Details</h4>
+
+                        <table class="table table-bordered">
+                            <tr>
+                                <td><strong>Fine Reference</strong></td>
+                                <td><span t-field="o.name"/></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Book</strong></td>
+                                <td><span t-field="o.book_id"/></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Issue Reference</strong></td>
+                                <td><span t-field="o.issue_id"/></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Fine Date</strong></td>
+                                <td><span t-field="o.fine_date"/></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Amount Paid</strong></td>
+                                <td>
+                                    <strong>
+                                        <span t-field="o.fine_amount"/>
+                                    </strong>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Payment Status</strong></td>
+                                <td>
+                                    <span t-field="o.state"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div class="mt-5 text-center">
+                            <h4>Payment Received Successfully</h4>
+                            <p>Thank you for using our library.</p>
+                        </div>
+
+                        <div class="mt-5 text-end">
+                            <strong>Authorized Signature</strong>
+                            <br/><br/>
+                            _____________________
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
