@@ -109,8 +109,19 @@ class LibraryIssue(models.Model):
                 )
 
     def action_issue(self):
+        template = self.env.ref(
+          'library_management.email_template_issue_confirmation',
+          raise_if_not_found=False
+    )
+
         for record in self:
-            record.state = 'issued'
+          record.state = 'issued'
+
+        if record.member_id.email and template:
+            template.send_mail(
+                record.id,
+                force_send=True
+            )
     
 
     def action_return(self):

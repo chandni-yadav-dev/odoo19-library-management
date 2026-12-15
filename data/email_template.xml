@@ -1,0 +1,134 @@
+<odoo>
+
+    <!-- Issue Confirmation Email Template -->
+    <record id="email_template_issue_confirmation"
+            model="mail.template">
+
+        <field name="name">Library: Issue Confirmation</field>
+
+        <field name="model_id"
+               ref="model_library_issue"/>
+
+        <field name="subject">
+            Book Issued Successfully - {{ object.name }}
+        </field>
+
+        <field name="email_to">
+            {{ object.member_id.email }}
+        </field>
+
+        <field name="body_html" type="html">
+            <div>
+                <p>Dear <t t-out="object.member_id.name"/>,</p>
+
+                <p>
+                    Your book has been issued successfully
+                    from our library.
+                </p>
+
+                <p><strong>Issue Details:</strong></p>
+
+                <ul>
+                    <li>
+                        Book:
+                        <t t-out="object.book_id.name"/>
+                    </li>
+                    <li>
+                        Issue Reference:
+                        <t t-out="object.name"/>
+                    </li>
+                    <li>
+                        Issue Date:
+                        <t t-out="object.issue_date"/>
+                    </li>
+                    <li>
+                        Due Date:
+                        <t t-out="object.due_date"/>
+                    </li>
+                </ul>
+
+                <p>
+                    Kindly return the book on or before
+                    the due date.
+                </p>
+
+                <p>Thank you for using our library.</p>
+
+                <p>Regards,<br/>Library Management Team</p>
+            </div>
+        </field>
+
+    </record>
+
+    
+    <!-- Due Date Reminder Email Template -->
+    <record id="email_template_due_reminder"
+        model="mail.template">
+
+        <field name="name">Library: Due Date Reminder</field>
+
+        <field name="model_id"
+           ref="model_library_issue"/>
+
+        <field name="subject">
+        Reminder: Your Book is Due Soon - {{ object.book_id.name }}
+       </field>
+
+         <field name="email_to">
+          {{ object.member_id.email }}
+        </field>
+
+         <field name="body_html" type="html">
+        <div>
+            <p>
+                Dear <t t-out="object.member_id.name"/>,
+            </p>
+
+            <p>
+                This is a friendly reminder that your borrowed
+                library book is approaching its due date.
+            </p>
+
+            <p><strong>Book Details:</strong></p>
+
+            <ul>
+                <li>
+                    Book:
+                    <t t-out="object.book_id.name"/>
+                </li>
+
+                <li>
+                    Issue Reference:
+                    <t t-out="object.name"/>
+                </li>
+
+                <li>
+                    Issue Date:
+                    <t t-out="object.issue_date"/>
+                </li>
+
+                <li>
+                    Due Date:
+                    <t t-out="object.due_date"/>
+                </li>
+            </ul>
+
+            <p>
+                Kindly return the book on or before the due date
+                to avoid overdue fines.
+            </p>
+
+            <p>Thank you for using our library.</p>
+
+            <p>
+                Regards,<br/>
+                Library Management Team
+            </p>
+        </div>
+       </field>
+
+    </record>
+
+</odoo>
+
+

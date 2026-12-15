@@ -9,7 +9,7 @@
     'author':'Chandni',
     'website':'https://www.books.com',
     'license': 'LGPL-3',
-    'depends': ['base','web'],
+    'depends': ['base','web', 'mail',],
     'data':[  
 
        'report/fine_receipt.xml',
@@ -28,6 +28,9 @@
         "report/book_report.xml",
         "report/member_report.xml",
         "report/issue_report.xml",
+
+        'data/email_template.xml',
+
 
     ],
     'installable': True,
