@@ -72,11 +72,21 @@ This project is developed as a custom Odoo 19 module as part of my journey towar
 - Return receipts.
 - Fine receipts.
 
+### 9. Email Notifications
+
+- **Issue Confirmation Email:** Automatically notifies library members when a book is successfully issued.
+- **Due Date Reminder Email:** Sends reminders to members about upcoming book return deadlines.
+
+These email notifications improve communication and help members return books on time.
+
 ## 📂 Module Structure
 
 ```text
 library_management/
 │
+├──data/
+|   ├──email_template.xml
+|
 ├── models/
 │   ├── author.py
 │   ├── book.py
