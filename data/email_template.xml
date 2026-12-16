@@ -129,6 +129,140 @@
 
     </record>
 
+    <!-- Overdue Reminder Email Template -->
+    <record id="email_template_overdue_reminder"
+        model="mail.template">
+
+        <field name="name">Library: Overdue Reminder</field>
+
+        <field name="model_id" ref="model_library_issue"/>
+
+        <field name="subject">
+        Overdue Book Reminder - {{ object.book_id.name }}
+        </field>
+
+        <field name="email_to">
+        {{ object.member_id.email }}
+        </field>
+
+        <field name="body_html" type="html">
+        <div>
+            <p>
+                Dear <t t-out="object.member_id.name"/>,
+            </p>
+
+            <p>
+                Our records indicate that the following
+                library book has not been returned by its due date.
+            </p>
+
+            <p><strong>Overdue Book Details:</strong></p>
+
+            <ul>
+                <li>
+                    Book:
+                    <t t-out="object.book_id.name"/>
+                </li>
+
+                <li>
+                    Issue Reference:
+                    <t t-out="object.name"/>
+                </li>
+
+                <li>
+                    Due Date:
+                    <t t-out="object.due_date"/>
+                </li>
+
+                <li>
+                    Overdue Days:
+                    <t t-out="object.overdue_days"/>
+                </li>
+
+                <li>
+                    Fine Amount:
+                    <t t-out="object.fine_amount"/>
+                </li>
+            </ul>
+
+            <p>
+                Please return the book as soon as possible
+                to avoid further overdue charges.
+            </p>
+
+            <p>
+                If you have already returned the book,
+                please contact the librarian.
+            </p>
+
+            <p>
+                Regards,<br/>
+                Library Management Team
+            </p>
+        </div>
+        </field>
+
+    </record>
+
+    <!-- Reservation Email Template  -->
+    <record id="email_template_reservation_available" model="mail.template">
+         <field name="name">Library: Reservation Available</field>
+         <field name="model_id" ref="model_library_reservation"/>
+
+         <field name="subject">
+          Your Reserved Book is Available - {{ object.book_id.name }}
+         </field>
+
+        <field name="email_to">
+         {{ object.member_id.email }}
+        </field>
+
+        <field name="body_html" type="html">
+        <div>
+            <p>Dear <t t-out="object.member_id.name"/>,</p>
+
+            <p>
+                Good news! The book you reserved is now available
+                for collection from our library.
+            </p>
+
+            <p><strong>Reservation Details:</strong></p>
+
+            <ul>
+                <li>
+                    Book:
+                    <t t-out="object.book_id.name"/>
+                </li>
+                <li>
+                    Reservation Reference:
+                    <t t-out="object.name"/>
+                </li>
+                <li>
+                    Reservation Date:
+                    <t t-out="object.reservation_date"/>
+                </li>
+                <li>
+                    Status:
+                    <t t-out="object.state"/>
+                </li>
+            </ul>
+
+            <p>
+                Kindly visit the library to collect your reserved book.
+            </p>
+
+            <p>
+                Thank you for using our library.
+            </p>
+
+            <p>
+                Regards,<br/>
+                Library Management Team
+            </p>
+        </div>
+        </field>
+    </record>
+
 </odoo>
 
 
