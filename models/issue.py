@@ -69,6 +69,18 @@ class LibraryIssue(models.Model):
         compute="_compute_fine",
         store=True
     )
+    
+    due_reminder_sent = fields.Boolean(
+        string="Due Reminder Sent",
+        default=False,
+        copy=False
+    )
+
+    overdue_reminder_sent = fields.Boolean(
+        string="Overdue Reminder Sent",
+        default=False,
+        copy=False
+    )
 
     
     @api.depends(
@@ -89,13 +101,13 @@ class LibraryIssue(models.Model):
             if not record.due_date:
                 continue
 
-            # If book is returned, calculate using return date
-            if record.return_date:
-                calculation_date = record.return_date
+            
+            if record.state == 'returned' and record.return_date:
+                 calculation_date = record.return_date
 
-            # If not returned, calculate using today's date
             else:
-                calculation_date = today
+                calculation_date = today  
+                
 
             # Calculate overdue days
             if calculation_date > record.due_date:
@@ -215,3 +227,93 @@ class LibraryIssue(models.Model):
     def action_cancel(self):
         for record in self:
             record.state = 'cancelled'
+
+    
+    @api.model
+    def _cron_check_overdue_books(self):
+        today = fields.Date.today()
+
+        overdue_records = self.search([
+            ('state', '=', 'issued'),
+            ('due_date', '<', today),
+        ])
+
+        for record in overdue_records:
+            record._compute_fine()
+
+    @api.model
+    def _cron_generate_fines(self):
+        Fine = self.env['library.fine']
+        today = fields.Date.today()
+
+        overdue_records = self.search([
+            ('state', '=', 'issued'),
+            ('due_date', '<', today),
+        ])
+
+        for record in overdue_records:
+            overdue_days = (today - record.due_date).days
+
+            fine_amount = (
+                overdue_days * record.fine_per_day
+            )
+
+            existing_fine = Fine.search([
+                ('issue_id', '=', record.id)
+            ], limit=1)
+
+            fine_values = {
+                'member_id': record.member_id.id,
+                'book_id': record.book_id.id,
+                'issue_id': record.id,
+                'fine_date': today,
+                'fine_amount': fine_amount,
+                'state': 'unpaid',
+            }
+
+            if existing_fine:
+                if existing_fine.state == 'unpaid':
+                    existing_fine.write(fine_values)
+            else:
+                fine_values['name'] = 'FINE/' + record.name
+                Fine.create(fine_values)
+
+    @api.model
+    def _cron_send_reminder_emails(self):
+        today = fields.Date.today()
+
+        due_template = self.env.ref(
+            'library_management.email_template_due_reminder',
+            raise_if_not_found=False
+        )
+
+        overdue_template = self.env.ref(
+            'library_management.email_template_overdue_reminder',
+            raise_if_not_found=False
+        )
+
+        records = self.search([
+            ('state', '=', 'issued'),
+            ('due_date', '!=', False),
+        ])
+
+        for record in records:
+            if not record.member_id.email:
+                continue
+
+            if record.due_date == today:
+                if not record.due_reminder_sent and due_template:
+                    due_template.send_mail(
+                        record.id,
+                        force_send=False
+                    )
+                    record.due_reminder_sent = True
+
+            elif record.due_date < today:
+                if not record.overdue_reminder_sent and overdue_template:
+                    overdue_template.send_mail(
+                        record.id,
+                        force_send=False
+                    )
+                    record.overdue_reminder_sent = True
+

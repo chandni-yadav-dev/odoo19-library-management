@@ -30,6 +30,7 @@
         "report/issue_report.xml",
 
         'data/email_template.xml',
+        'data/ir_cron.xml',
 
 
     ],

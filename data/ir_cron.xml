@@ -1,0 +1,34 @@
+<odoo>
+    <!-- Check Overdue Books -->
+    <record id="ir_cron_check_overdue_books" model="ir.cron">
+        <field name="name">Library: Check Overdue Books</field>
+        <field name="model_id" ref="model_library_issue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_overdue_books()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!--  Generate Fines -->
+    <record id="ir_cron_generate_fines" model="ir.cron">
+        <field name="name">Library: Generate Fines</field>
+        <field name="model_id" ref="model_library_issue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_generate_fines()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!--Send Reminder Emails -->
+    <record id="ir_cron_send_reminder_emails" model="ir.cron">
+        <field name="name">Library: Send Reminder Emails</field>
+        <field name="model_id" ref="model_library_issue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_reminder_emails()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
