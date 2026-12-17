@@ -76,8 +76,24 @@ This project is developed as a custom Odoo 19 module as part of my journey towar
 
 - **Issue Confirmation Email:** Automatically notifies library members when a book is successfully issued.
 - **Due Date Reminder Email:** Sends reminders to members about upcoming book return deadlines.
+- **Overdue Reminder Email:** Automatically notifies members when issued books become overdue.
+- **Reservation Available Email:** Notifies members when a previously unavailable book becomes available.
+- **Waiting Reservation Workflow:** Automatically processes waiting reservations when an issued book is returned.
+- **Email Notifications:** Sends reservation availability notifications to members with registered email addresses.
+
+These features improve reservation management, automate member communication, and help ensure timely book returns.
 
 These email notifications improve communication and help members return books on time.
+
+### 10. Automated Operations and Scheduled Actions
+
+- Automatic overdue book checking.
+- Automatic fine generation for overdue books.
+- Daily due-date reminder emails.
+- Daily overdue reminder emails.
+- Three scheduled Cron Jobs for automated library operations.
+
+These automated processes reduce manual work and improve the efficiency of library management.
 
 ## 📂 Module Structure
 
@@ -86,6 +102,7 @@ library_management/
 │
 ├──data/
 |   ├──email_template.xml
+|   ├──ir_cron.xml
 |
 ├── models/
 │   ├── author.py
