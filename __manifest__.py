@@ -29,6 +29,7 @@
         "report/member_report.xml",
         "report/issue_report.xml",
 
+        'data/barcode_sequence.xml',
         'data/email_template.xml',
         'data/ir_cron.xml',
 

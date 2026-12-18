@@ -25,12 +25,30 @@
         <field name="model">library.book</field>
         <field name="arch" type="xml">
            <form string="Books">   
+             <header>
+               <button name="action_generate_barcode"
+                type="object"
+                string="Generate Barcode"
+                class="btn-primary"
+                invisible="barcode"/>
+
+                <button name="action_regenerate_barcode_image"
+                 type="object"
+                 string="Regenerate Barcode Image"
+                 class="btn-secondary"
+                 invisible="not barcode"/>
+             </header>
+
               <sheet>
                 <group>
                   <group>
                     <field name="name"/>
                     <field name="isbn"/>
                     <field name="barcode"/>
+                    <field name="barcode_image"
+                      widget="image"
+                      readonly="1"
+                      class="oe_avatar"/>
                     <field name="edition"/>
                     <field name="price"/>
 

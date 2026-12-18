@@ -11,6 +11,87 @@ class LibraryBook(models.Model):
     isbn = fields.Char(string="ISBN")
     barcode = fields.Char(string="Barcode")
 
+    barcode_image = fields.Binary(
+    string="Barcode Image",
+    compute="_compute_barcode_image",
+    store=True)
+
+    @api.depends('barcode')
+    def _compute_barcode_image(self):  
+     import base64
+     from io import BytesIO
+     import barcode
+     from barcode.writer import ImageWriter
+
+     for record in self:
+        if record.barcode:
+            barcode_class = barcode.get_barcode_class('code128')
+
+            buffer = BytesIO()
+
+            barcode_class(
+                record.barcode,
+                writer=ImageWriter()
+            ).write(buffer)
+
+            record.barcode_image = base64.b64encode(
+                buffer.getvalue()
+            )
+        else:
+         record.barcode_image = False
+        record.barcode_image = base64.b64encode(
+    buffer.getvalue()
+    )
+    print(
+    "BARCODE IMAGE GENERATED:",
+    record.name,
+    len(record.barcode_image or b'')
+    )
+
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('barcode'):
+                vals['barcode'] = self.env['ir.sequence'].next_by_code(
+                    'library.book.barcode'
+                )
+        return super().create(vals_list)
+
+    
+    def action_generate_barcode(self):
+        for record in self:
+            if not record.barcode:
+                record.barcode = self.env[
+                    'ir.sequence'
+                ].next_by_code('library.book.barcode')
+
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': 'Success',
+                'message': 'Barcode generated successfully!',
+                'type': 'success',
+                'sticky': False,
+            }
+        }
+    def action_regenerate_barcode_image(self):
+     self._compute_barcode_image()
+ 
+     return {
+        'type': 'ir.actions.client',
+        'tag': 'display_notification',
+        'params': {
+            'title': 'Success',
+            'message': 'Barcode images regenerated successfully!',
+            'type': 'success',
+            'sticky': False,
+        }
+    }
+
+
+
     cover_image = fields.Image(
         string="Cover Image"
         )
@@ -63,7 +144,7 @@ class LibraryBook(models.Model):
         ('lost','Lost'),
         ('damaged','Damaged'),
     ],string ="Status",default="available")
-
+  
     description = fields.Text(string="Description")
 
     author_id = fields.Many2one("library.author",string="Author")

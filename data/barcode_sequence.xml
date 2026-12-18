@@ -1,0 +1,9 @@
+<odoo>
+    <record id="seq_library_book_barcode" model="ir.sequence">
+        <field name="name">Library Book Barcode</field>
+        <field name="code">library.book.barcode</field>
+        <field name="prefix">LIB</field>
+        <field name="padding">8</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
