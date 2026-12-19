@@ -95,12 +95,35 @@ These email notifications improve communication and help members return books on
 
 These automated processes reduce manual work and improve the efficiency of library management.
 
+### Barcode Management – Automatic Barcode Generation
+
+- Implemented automatic barcode generation for library books.
+- Generated unique barcode numbers for individual books.
+- Integrated barcode generation into the Odoo 19 Library Management System.
+- Improved book identification and inventory tracking.
+
+### Barcode Printing & Scanning
+
+- Implemented barcode PDF printing functionality.
+- Successfully scanned printed barcodes using an Android phone.
+- Read barcode numbers using a mobile phone.
+- Added barcode number entry functionality in the Odoo Issue form.
+- Implemented automatic book identification using the entered barcode.
+- Tested the barcode scanning and book lookup workflow.
+
+**Benefits:**
+- Faster book identification.
+- Reduced manual book searches.
+- Improved accuracy in book issue operations.
+- Foundation for barcode-based issue and return management.
+
 ## 📂 Module Structure
 
 ```text
 library_management/
 │
 ├──data/
+|   ├──barcode_sequence.xml
 |   ├──email_template.xml
 |   ├──ir_cron.xml
 |
@@ -128,6 +151,7 @@ library_management/
 │   └── security.xml
 │
 ├── report/
+|   ├──book_barcode_report.xml
 │   ├── book_report.xml
 │   ├── fine_receipt.xml
 │   ├── issue_receipt.xml
