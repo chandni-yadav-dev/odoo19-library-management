@@ -37,6 +37,19 @@
                             type="object"
                             class="btn-primary"
                             invisible="state != 'draft'"/>
+
+                   <button name="action_fulfill"
+                       string="Mark as Fulfilled"
+                       type="object"
+                       class="btn-primary"
+                       invisible="state != 'reserved'"/>
+
+                   <button name="action_cancel"
+                      string="Cancel"
+                      type="object"
+                      class="btn-secondary"
+                      invisible="state in ('fulfilled', 'cancelled')"/>
+
                     <field name="state"
                            widget="statusbar"
                            statusbar_visible="draft,reserved,waiting,fulfilled,cancelled"/>

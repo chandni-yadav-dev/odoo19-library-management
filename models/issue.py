@@ -50,6 +50,28 @@ class LibraryIssue(models.Model):
         string="Book",
         required=True
     )
+    scanned_barcode = fields.Char(
+        string="Scan Book Barcode",
+        help="Enter or scan the book barcode to find the book."
+    )
+
+    @api.onchange('scanned_barcode')
+    def _onchange_scanned_barcode(self):
+        if self.scanned_barcode:
+            book = self.env['library.book'].search([
+                ('barcode', '=', self.scanned_barcode.strip())
+            ], limit=1)
+
+            if book:
+                self.book_id = book
+            else:
+                self.book_id = False
+                return {
+                    'warning': {
+                        'title': 'Book Not Found',
+                        'message': 'No book found with this barcode.'
+                    }
+                }
 
     # Fine Configuration
     fine_per_day = fields.Float(
@@ -177,6 +199,11 @@ class LibraryIssue(models.Model):
 
             if waiting_reservation:
                 waiting_reservation.state = 'reserved'
+                waiting_reservation.waiting_position = 0
+
+                waiting_reservation._update_waiting_positions(
+                    record.book_id
+                )
 
                 template = self.env.ref(
                     'library_management.email_template_reservation_available',

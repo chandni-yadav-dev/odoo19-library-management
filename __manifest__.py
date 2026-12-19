@@ -12,29 +12,37 @@
     'depends': ['base','web', 'mail',],
     'data':[  
 
-       'report/fine_receipt.xml',
-       'report/issue_receipt.xml',
-       'report/return_receipt.xml',
+    # Security
+    'security/security.xml',
+    'security/ir.model.access.csv',
 
+    # Barcode sequence
+    'data/barcode_sequence.xml',
 
-        "views/book_views.xml",
-        "views/member.xml",
-        "views/issue.xml",
-        "views/reservation.xml",
-        "views/fine.xml",
-        "security/security.xml",
-        "security/ir.model.access.csv",
+    # Reports
+    'report/fine_receipt.xml',
+    'report/issue_receipt.xml',
+    'report/return_receipt.xml',
+    'report/book_report.xml',
+    'report/member_report.xml',
+    'report/issue_report.xml',
 
-        "report/book_report.xml",
-        "report/member_report.xml",
-        "report/issue_report.xml",
+    # New barcode report
+    'report/book_barcode_report.xml',
 
-        'data/barcode_sequence.xml',
-        'data/email_template.xml',
-        'data/ir_cron.xml',
+    # Email templates and scheduled actions
+    'data/email_template.xml',
+    'data/ir_cron.xml',
 
+    # Views
+    'views/book_views.xml',
+    'views/member.xml',
+    'views/issue.xml',
+    'views/reservation.xml',
+    'views/fine.xml',
+],
 
-    ],
+    
     'installable': True,
     'application': True,
 

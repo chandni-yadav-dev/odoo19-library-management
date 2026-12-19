@@ -37,6 +37,13 @@
                  string="Regenerate Barcode Image"
                  class="btn-secondary"
                  invisible="not barcode"/>
+
+                 <button name="%(library_management.action_report_book_barcode)d"
+                   type="action"
+                   string="Print Barcode"
+                   class="btn-secondary"
+                   invisible="not barcode_image"/>
+                   
              </header>
 
               <sheet>

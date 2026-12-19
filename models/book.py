@@ -42,11 +42,11 @@ class LibraryBook(models.Model):
         record.barcode_image = base64.b64encode(
     buffer.getvalue()
     )
-    print(
-    "BARCODE IMAGE GENERATED:",
-    record.name,
-    len(record.barcode_image or b'')
-    )
+        print(
+             "BARCODE IMAGE GENERATED:",
+                 record.name,
+             len(record.barcode_image or b'')
+           )
 
 
     @api.model_create_multi

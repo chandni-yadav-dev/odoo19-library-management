@@ -88,6 +88,8 @@
                         <group>
                             <field name="member_id"/>
                             <field name="book_id"/>
+                            <field name="scanned_barcode"
+                              placeholder="Scan or enter book barcode..."/>
                         </group>
 
                         <group>
