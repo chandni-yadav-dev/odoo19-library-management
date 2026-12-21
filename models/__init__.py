@@ -8,3 +8,4 @@ from . import member
 from . import issue
 from . import reservation
 from . import fine
+from . import dashboard

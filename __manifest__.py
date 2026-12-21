@@ -40,7 +40,14 @@
     'views/issue.xml',
     'views/reservation.xml',
     'views/fine.xml',
+    'views/dashboard_view.xml',
 ],
+  'assets': {
+    'web.assets_backend': [
+        'library_management/static/src/js/dashboard.js',
+        'library_management/static/src/xml/dashboard.xml',
+    ],
+},
 
     
     'installable': True,
