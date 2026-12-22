@@ -12,6 +12,7 @@ class LibraryDashboard extends Component {
         this.orm = useService("orm");
 
         this.state = useState({
+            loading: false,
             data: {
                 total_books: 0,
                 available_books: 0,
@@ -24,14 +25,19 @@ class LibraryDashboard extends Component {
             },
         });
 
-        onWillStart(async () => {
+        onWillStart(() => this.loadDashboardData());
+    }
+
+    async loadDashboardData() {
+        this.state.loading = true;
+
+        try {
             const data = await this.orm.call(
                 "library.dashboard",
                 "get_dashboard_data",
                 []
             );
 
-            // Calculate monthly chart percentages
             const monthly = data.monthly_issues || [];
 
             const maxCount = Math.max(
@@ -47,8 +53,12 @@ class LibraryDashboard extends Component {
             }));
 
             this.state.data = data;
-        });
+
+        } finally {
+            this.state.loading = false;
+        }
     }
+
 }
 
 registry.category("actions").add(

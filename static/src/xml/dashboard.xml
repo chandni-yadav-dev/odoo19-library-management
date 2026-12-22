@@ -3,105 +3,200 @@
 
     <t t-name="library_management.Dashboard">
         <div class="o_library_dashboard p-4">
+        <t t-if="state.loading">
+            <div class="text-center text-muted py-2">
+                    Updating dashboard data...
+            </div>
+        </t>
 
-            <h2 class="mb-4">Library Management Dashboard</h2>
+            <!-- Dashboard Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+               <div>
+                    <h2 class="fw-bold mb-1">Library Dashboard</h2>
+                    <p class="text-muted mb-0">
+                        Overview of library activities and performance
+                    </p>
+                </div>
 
+                <button class="btn btn-primary"
+                        t-on-click="loadDashboardData"
+                        t-att-disabled="state.loading">
+                    <i class="fa fa-refresh me-2"/>
+                    <t t-if="state.loading">Refreshing...</t>
+                    <t t-else="">Refresh</t>
+                </button>
+            </div>
             <!-- KPI Cards -->
             <div class="row g-3 mb-4">
 
-                <div class="col-md-4 col-lg">
-                    <div class="card p-3 shadow-sm">
-                        <h6>Total Books</h6>
-                        <h2 t-esc="state.data.total_books"/>
+                <div class="col-12 col-sm-6 col-xl">
+                    <div class="card border-0 shadow-sm p-3 h-100">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Total Books</p>
+                                <h2 class="fw-bold mb-0"
+                                    t-esc="state.data.total_books"/>
+                            </div>
+                            <div class="text-primary fs-2">
+                                <i class="fa fa-book"/>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-4 col-lg">
-                    <div class="card p-3 shadow-sm">
-                        <h6>Available Books</h6>
-                        <h2 t-esc="state.data.available_books"/>
+                <div class="col-12 col-sm-6 col-xl">
+                    <div class="card border-0 shadow-sm p-3 h-100">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Available Books</p>
+                                <h2 class="fw-bold text-success mb-0"
+                                    t-esc="state.data.available_books"/>
+                            </div>
+                            <div class="text-success fs-2">
+                                <i class="fa fa-check-circle"/>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-4 col-lg">
-                    <div class="card p-3 shadow-sm">
-                        <h6>Issued Books</h6>
-                        <h2 t-esc="state.data.issued_books"/>
+                <div class="col-12 col-sm-6 col-xl">
+                    <div class="card border-0 shadow-sm p-3 h-100">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Issued Books</p>
+                                <h2 class="fw-bold text-info mb-0"
+                                    t-esc="state.data.issued_books"/>
+                            </div>
+                            <div class="text-info fs-2">
+                                <i class="fa fa-exchange"/>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-4 col-lg">
-                    <div class="card p-3 shadow-sm">
-                        <h6>Overdue Books</h6>
-                        <h2 t-esc="state.data.overdue_books"/>
+                <div class="col-12 col-sm-6 col-xl">
+                    <div class="card border-0 shadow-sm p-3 h-100">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Overdue Books</p>
+                                <h2 class="fw-bold text-danger mb-0"
+                                    t-esc="state.data.overdue_books"/>
+                            </div>
+                            <div class="text-danger fs-2">
+                                <i class="fa fa-exclamation-triangle"/>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-4 col-lg">
-                    <div class="card p-3 shadow-sm">
-                        <h6>Fine Revenue</h6>
-                        <h2>
-                            ₹ <t t-esc="state.data.fine_revenue"/>
-                        </h2>
+                <div class="col-12 col-sm-6 col-xl">
+                    <div class="card border-0 shadow-sm p-3 h-100">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Fine Revenue</p>
+                                <h2 class="fw-bold text-warning mb-0">
+                                    ₹ <t t-esc="state.data.fine_revenue"/>
+                                </h2>
+                            </div>
+                            <div class="text-warning fs-2">
+                                <i class="fa fa-money"/>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
             </div>
 
-            <!-- Charts -->
+            <!-- Dashboard Charts -->
             <div class="row g-4">
 
-                <div class="col-lg-6">
-                    <div class="card p-3 shadow-sm">
-                        <h5>Monthly Issues</h5>
+                <!-- Monthly Issues -->
+                <div class="col-12 col-xl-6">
+                    <div class="card border-0 shadow-sm p-4 h-100">
+                        <h5 class="fw-bold mb-4">
+                            <i class="fa fa-bar-chart text-primary me-2"/>
+                            Monthly Issues
+                        </h5>
 
-                        <t t-foreach="state.data.monthly_issues"
-                           t-as="item" t-key="item.month">
+                        <t t-if="state.data.monthly_issues.length">
+                            <t t-foreach="state.data.monthly_issues"
+                               t-as="item" t-key="item.month">
 
-                            <div class="mb-3">
-                                <div class="d-flex justify-content-between">
-                                    <span t-esc="item.month"/>
-                                    <span t-esc="item.count"/>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span t-esc="item.month"/>
+                                        <strong t-esc="item.count"/>
+                                    </div>
+
+                                    <div class="progress"
+                                         style="height: 10px;">
+                                        <div class="progress-bar bg-primary"
+                                             t-att-style="'width: ' + item.percentage + '%'"/>
+                                    </div>
                                 </div>
 
-                                <div class="progress">
-                                    <div class="progress-bar"
-                                         t-att-style="'width: ' + item.percentage + '%'"/>
-                                </div>
-                            </div>
-
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted text-center py-4">
+                                No monthly issue data available.
+                            </p>
                         </t>
                     </div>
                 </div>
 
-                <div class="col-lg-6">
-                    <div class="card p-3 shadow-sm">
-                        <h5>Popular Books</h5>
+                <!-- Popular Books -->
+                <div class="col-12 col-xl-6">
+                    <div class="card border-0 shadow-sm p-4 h-100">
+                        <h5 class="fw-bold mb-4">
+                            <i class="fa fa-star text-warning me-2"/>
+                            Popular Books
+                        </h5>
 
-                        <t t-foreach="state.data.popular_books"
-                           t-as="item" t-key="item.name">
+                        <t t-if="state.data.popular_books.length">
+                            <t t-foreach="state.data.popular_books"
+                               t-as="item" t-key="item.name">
 
-                            <div class="d-flex justify-content-between border-bottom py-2">
-                                <span t-esc="item.name"/>
-                                <strong t-esc="item.count"/>
-                            </div>
+                                <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                                    <span t-esc="item.name"/>
+                                    <span class="badge bg-primary rounded-pill"
+                                          t-esc="item.count"/>
+                                </div>
 
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted text-center py-4">
+                                No popular book data available.
+                            </p>
                         </t>
                     </div>
                 </div>
 
-                <div class="col-lg-6">
-                    <div class="card p-3 shadow-sm">
-                        <h5>Top Readers</h5>
+                <!-- Top Readers -->
+                <div class="col-12 col-xl-6">
+                    <div class="card border-0 shadow-sm p-4 h-100">
+                        <h5 class="fw-bold mb-4">
+                            <i class="fa fa-users text-success me-2"/>
+                            Top Readers
+                        </h5>
 
-                        <t t-foreach="state.data.top_readers"
-                           t-as="item" t-key="item.name">
+                        <t t-if="state.data.top_readers.length">
+                            <t t-foreach="state.data.top_readers"
+                               t-as="item" t-key="item.name">
 
-                            <div class="d-flex justify-content-between border-bottom py-2">
-                                <span t-esc="item.name"/>
-                                <strong t-esc="item.count"/>
-                            </div>
+                                <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                                    <span t-esc="item.name"/>
+                                    <span class="badge bg-success rounded-pill"
+                                          t-esc="item.count"/>
+                                </div>
 
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted text-center py-4">
+                                No reader data available.
+                            </p>
                         </t>
                     </div>
                 </div>
