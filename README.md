@@ -117,6 +117,16 @@ These automated processes reduce manual work and improve the efficiency of libra
 - Improved accuracy in book issue operations.
 - Foundation for barcode-based issue and return management.
 
+### Library Management Dashboard
+
+- Developed a centralized dashboard for the Library Management System.
+- Added KPI cards to display important library statistics.
+- Integrated charts for visual representation of library data.
+- Provided an overview of books, members, book issues, returns and overdue records.
+- Organized key library information in one place for easier monitoring and management.
+
+The dashboard helps librarians and administrators monitor library activities and access important information quickly.
+
 ## 📂 Module Structure
 
 ```text
