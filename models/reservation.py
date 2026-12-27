@@ -1,5 +1,5 @@
 
-from odoo import models, fields
+from odoo import models, fields, api
 # pyrefly: ignore [missing-import]
 from odoo.exceptions import UserError
 
@@ -111,3 +111,13 @@ class LibraryReservation(models.Model):
             if record.book_id.available_copies > 0:
                 return True
         return False
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('name', 'New') == 'New':
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'library.reservation'
+                ) or 'New'
+
+        return super().create(vals_list)
