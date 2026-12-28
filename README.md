@@ -127,6 +127,16 @@ These automated processes reduce manual work and improve the efficiency of libra
 
 The dashboard helps librarians and administrators monitor library activities and access important information quickly.
 
+### Dashboard UI Enhancements
+
+- Redesigned KPI cards with colours and icons for better visualization.
+- Improved typography, spacing and overall dashboard layout.
+- Enhanced chart sections for a cleaner presentation of library statistics.
+- Added a refresh button to update dashboard data without manually reloading the page.
+- Implemented a loading indicator while dashboard data is being refreshed.
+
+These enhancements improve dashboard usability, visual appearance and user experience.
+
 ## 📂 Module Structure
 
 ```text
@@ -171,7 +181,13 @@ library_management/
 │
 ├── static/
 │   └── description/
-│       └── icon.png
+│   |      └── icon.png
+|   └──src
+|   |     └──js
+|   |         └──dashboard.js
+|   └──xml
+|      └──dashboard.xml
+|     
 │
 ├── __init__.py
 ├── __manifest__.py
