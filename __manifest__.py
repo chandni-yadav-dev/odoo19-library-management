@@ -48,7 +48,7 @@
         'library_management/static/src/xml/dashboard.xml',
     ],
 },
-
+  
     
     'installable': True,
     'application': True,
